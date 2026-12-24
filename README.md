@@ -18,6 +18,8 @@
 
 - 요청마다 DB 연결을 따로 쓰고, 이력을 추가·삭제하기 전에 배송 행을 잠급니다.
 - 서로 다른 배송 건에 동시 10명이 이력 600건을 추가했을 때 잘못된 요청이 74건에서 0건이 됐습니다.
+- 마지막 이력을 수정할 때도 배송의 현재 상태를 함께 바꿉니다.
+- 로그인 비밀번호를 평문 비교에서 BCrypt 해시 비교로 바꿨습니다. 팀 프로젝트 때는 평문으로 저장했고, 대소문자도 구분하지 못했습니다.
 - 원인, 측정 조건, 남은 한계: [동시 요청 개선 기록](docs/동시요청_개선기록.md)
 - 바뀐 코드: [PR 1](https://github.com/yelim096/teambox/pull/1)
 
@@ -31,6 +33,26 @@ Java 17, JSP/Servlet(Jakarta EE), JDBC, MariaDB, Tomcat 10.1, jQuery
 2. `src/main/webapp/META-INF/context.xml`의 `DB_USER`, `DB_PASSWORD`를 본인 환경에 맞게 바꿉니다.
 3. Tomcat 10.1에 루트 경로(`/`)로 배포합니다.
 4. Linux에서는 MariaDB에 `lower_case_table_names=1`이 필요합니다. SQL에서 테이블 이름의 대소문자를 섞어 씁니다.
+
+평문 비밀번호가 있던 DB를 계속 쓰려면 `db/2026-12_password_bcrypt.sql`을 먼저 실행합니다.
+
+## 테스트
+
+실제 MariaDB에서 실행합니다. 테이블을 지우고 다시 만들기 때문에 이름이 `_test`로 끝나는 DB만 쓸 수 있습니다. JDK 17 이상이 필요합니다.
+
+```bash
+mariadb -u root -p -e "CREATE DATABASE teambox_test DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
+export TEAMBOX_TEST_DB_URL=jdbc:mariadb://localhost:3306/teambox_test
+export TEAMBOX_TEST_DB_USER=root
+export TEAMBOX_TEST_DB_PASSWORD=비밀번호
+./gradlew test
+```
+
+- 같은 배송에 이력 10건을 동시에 추가해도 배송 상태가 마지막 이력과 같은지
+- 이력을 수정·삭제할 때 배송 상태가 맞는지
+- 로그인, 기사 등록, 비밀번호 변경이 BCrypt로 동작하는지
+
+HTTP로 동시 요청을 보내는 측정 프로그램은 [`loadtest`](loadtest/README.md)에 있습니다.
 
 ## 팀 코드를 옮기면서 바꾼 것
 
