@@ -1,0 +1,864 @@
+@import
+	url("https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css");
+
+* {
+	box-sizing: border-box;
+}
+
+:root {
+	--main: #2471E6;
+	--main-hover: #1D63CD;
+	--green: #E7F5EA;
+	--orange: #FEF3EC;
+	--text: #0F172A;
+	--sub-text: #64748B;
+	--bg: #fff;
+	--white: #FFFFFF;
+	--border: #E5EAF0;
+	--danger: #E5484D;
+}
+
+html, body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	font-family: "SUIT", "Malgun Gothic", sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--text);
+	background: var(--bg);
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button, input, textarea {
+	font-family: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+/* page */
+.wrap {
+	width: calc(100% - 64px);
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 40px 0 72px;
+}
+
+.page-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: 24px;
+}
+
+.page-title h1 {
+	margin: 0 0 8px;
+	font-size: 28px;
+	line-height: 1.4;
+	font-weight: 700;
+	color: var(--text);
+}
+
+.page-title p {
+	margin: 0;
+	font-size: 14px;
+	color: var(--sub-text);
+}
+
+/* card */
+.card {
+	width: 100%;
+	background: var(--white);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.card-head {
+	min-height: 72px;
+	display: flex;
+	align-items: center;
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--border);
+}
+
+.card-head h2 {
+	margin: 0 0 4px;
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.card-head p {
+	margin: 0;
+	font-size: 13px;
+	color: var(--sub-text);
+}
+
+.card-head strong {
+	color: var(--main);
+}
+
+/* button */
+.btn {
+	height: 40px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 0 16px;
+	border-radius: 4px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.btn .material-symbols-rounded {
+	font-size: 19px;
+}
+
+.btn-primary {
+	border: 1px solid var(--main);
+	background: var(--main);
+	color: #fff;
+}
+
+.btn-primary:hover {
+	border-color: var(--main-hover);
+	background: var(--main-hover);
+}
+
+.btn-basic {
+	border: 1px solid #D7DEE8;
+	background: #fff;
+	color: var(--text);
+}
+
+.btn-basic:hover {
+	background: #F8F9FD;
+}
+
+.btn-delete {
+	border: 1px solid #F0BEC0;
+	background: #fff;
+	color: var(--danger);
+}
+
+.btn-delete:hover {
+	background: #FFF5F5;
+	border-color: var(--danger);
+}
+
+/* table */
+.table-wrap {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.notice-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.notice-table th {
+	height: 48px;
+	padding: 0 16px;
+	background: #F8F9FD;
+	border-bottom: 1px solid var(--border);
+	font-size: 13px;
+	font-weight: 700;
+	color: #475569;
+	text-align: center;
+}
+
+.notice-table td {
+	height: 56px;
+	padding: 8px 16px;
+	border-bottom: 1px solid #EDF1F5;
+	font-size: 14px;
+	color: #475569;
+	text-align: center;
+}
+
+.notice-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.click-row {
+	cursor: pointer;
+}
+
+.click-row:hover {
+	background: #F8FBFF;
+}
+
+.type-col {
+	width: 96px;
+}
+
+.title-col {
+	width: 28%;
+}
+
+.admin-col {
+	width: 128px;
+}
+
+.date-col {
+	width: 160px;
+}
+
+.title-cell, .content-cell {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	text-align: left !important;
+}
+
+.title-cell {
+	color: var(--text) !important;
+	font-weight: 600;
+}
+
+.content-cell, .date-cell {
+	color: var(--sub-text) !important;
+}
+
+.empty {
+	height: 240px !important;
+	color: #94A3B8 !important;
+}
+
+.empty span {
+	font-size: 36px;
+}
+
+.empty p {
+	margin: 8px 0 0;
+}
+
+/* badge */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 52px;
+	height: 24px;
+	padding: 0 8px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.badge-important {
+	background: var(--orange);
+	color: #D96732;
+}
+
+.badge-normal {
+	background: var(--green);
+	color: #27834A;
+}
+
+/* form */
+.form {
+	width: 100%;
+}
+
+.form-row {
+	min-height: 72px;
+	display: flex;
+	align-items: stretch;
+	border-bottom: 1px solid var(--border);
+}
+
+.form-row>label {
+	width: 168px;
+	min-width: 168px;
+	display: flex;
+	align-items: center;
+	padding: 0 24px;
+	background: #F8F9FD;
+	border-right: 1px solid var(--border);
+	font-weight: 700;
+	color: #334155;
+}
+
+.field {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	padding: 16px 24px;
+}
+
+.field input[type="text"] {
+	width: 100%;
+	height: 40px;
+	padding: 0 14px;
+	border: 1px solid #D7DEE8;
+	border-radius: 4px;
+	outline: none;
+	font-size: 14px;
+	color: var(--text);
+	background: #fff;
+}
+
+.field input[type="text"]:focus, .field textarea:focus {
+	border-color: var(--main);
+	box-shadow: 0 0 0 3px rgba(36, 113, 230, 0.08);
+}
+
+.field input[readonly] {
+	background: #F8F9FD;
+	color: var(--sub-text);
+}
+
+.field input::placeholder, .field textarea::placeholder {
+	color: #A5AFBD;
+}
+
+.content-row {
+	min-height: 280px;
+}
+
+.content-row>label {
+	align-items: flex-start;
+	padding-top: 24px;
+}
+
+.content-row .field {
+	align-items: stretch;
+}
+
+.field textarea {
+	width: 100%;
+	min-height: 240px;
+	padding: 14px;
+	resize: vertical;
+	border: 1px solid #D7DEE8;
+	border-radius: 4px;
+	outline: none;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--text);
+}
+
+.required {
+	margin-left: 4px;
+	color: var(--main);
+}
+
+.check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	color: #475569;
+}
+
+.check input {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--main);
+}
+
+.btn-area {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	padding-top: 24px;
+}
+
+.form-btn {
+	padding: 24px;
+}
+
+/* detail */
+.detail-row {
+	min-height: 64px;
+	display: flex;
+	align-items: stretch;
+	border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+	border-bottom: 0;
+}
+
+.detail-label {
+	width: 168px;
+	min-width: 168px;
+	display: flex;
+	align-items: center;
+	padding: 16px 24px;
+	background: #F8F9FD;
+	border-right: 1px solid var(--border);
+	font-weight: 700;
+	color: #334155;
+}
+
+.detail-value {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	padding: 16px 24px;
+	color: #475569;
+}
+
+.detail-title {
+	color: var(--text);
+	font-weight: 600;
+}
+
+.content-detail {
+	min-height: 260px;
+}
+
+.content-detail .detail-label {
+	align-items: flex-start;
+	padding-top: 24px;
+}
+
+.detail-content {
+	display: block;
+	padding-top: 24px;
+	line-height: 1.8;
+	white-space: pre-wrap;
+	word-break: break-word;
+	color: #334155;
+}
+
+/* pagination */
+.card .pagination {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 16px 0;
+	border-top: 1px solid var(--border);
+	background: var(--white);
+}
+
+.card .pagination .page-btn {
+	width: 28px;
+	min-width: 28px;
+	height: 28px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: transparent;
+	color: #64748B;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.card .pagination .page-btn:hover {
+	background: #F1F5F9;
+	color: var(--main);
+}
+
+.card .pagination .page-btn.active {
+	border: 1px solid #DCE6F3;
+	background: #F8FBFF;
+	color: var(--main);
+	font-weight: 700;
+}
+
+.card .pagination .page-btn.arrow {
+	border: 1px solid #E5EAF0;
+	background: var(--white);
+	color: #94A3B8;
+}
+
+.card .pagination .page-btn.arrow:hover {
+	border-color: #CBD5E1;
+	background: #F8F9FD;
+	color: var(--main);
+}
+
+.card .pagination .page-btn .material-symbols-rounded {
+	font-size: 17px;
+	line-height: 1;
+}
+
+/* search */
+.card-head {
+	justify-content: space-between;
+	gap: 24px;
+}
+
+/* 비동기 페이징 */
+.card .pagination button.page-btn {
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.card .pagination button.page-btn:disabled {
+	opacity: 1;
+	cursor: default;
+}
+
+#noticeListArea {
+	transition: opacity .15s;
+}
+
+#noticeListArea.loading {
+	opacity: .55;
+	pointer-events: none;
+}
+
+/* search */
+.card-tools {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.notice-search {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.search-box {
+	width: 280px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 12px;
+	border: 1px solid #D7DEE8;
+	border-radius: 4px;
+	background: var(--white);
+}
+
+.search-box:focus-within {
+	border-color: var(--main);
+	box-shadow: 0 0 0 3px rgba(36, 113, 230, .08);
+}
+
+.search-box .material-symbols-rounded {
+	font-size: 19px;
+	color: #94A3B8;
+}
+
+.search-box input {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--text);
+	font-size: 13px;
+}
+
+.search-box input::placeholder {
+	color: #A5AFBD;
+}
+
+.search-btn {
+	height: 36px;
+	padding: 0 14px;
+	border: 1px solid var(--main);
+	border-radius: 4px;
+	background: var(--main);
+	color: var(--white);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.search-btn:hover {
+	border-color: var(--main-hover);
+	background: var(--main-hover);
+}
+
+/* =========================================================
+   반응형
+   위에서 보내준 notice CSS와 동일한 느낌
+========================================================= */
+
+
+/* =========================
+   태블릿
+   1024px 이하
+========================= */
+
+@media (max-width: 1024px) {
+
+	.wrap {
+		width: calc(100% - 40px);
+	}
+
+	.page-head h1 {
+		font-size: 26px;
+	}
+
+	.card-head {
+		padding: 20px;
+	}
+
+}
+
+
+/* =========================
+   모바일
+   760px 이하
+========================= */
+
+@media (max-width: 760px) {
+
+	.wrap {
+		width: calc(100% - 24px);
+		padding: 28px 0 60px;
+	}
+
+	.page-head {
+		margin-bottom: 18px;
+	}
+
+	.page-head h1 {
+		font-size: 24px;
+	}
+
+	.page-head p {
+		font-size: 13px;
+	}
+
+
+	/* 카드 */
+
+	.card {
+		border-radius: 10px;
+	}
+
+	.card-head {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 14px;
+		padding: 18px 16px;
+	}
+
+
+	/* 검색 영역 */
+
+	.card-tools,
+	.notice-search {
+		width: 100%;
+	}
+
+	.search-box {
+		width: auto;
+		flex: 1;
+		min-width: 0;
+	}
+
+	.search-btn,
+	.reset-btn {
+		flex-shrink: 0;
+		padding: 0 13px;
+	}
+
+
+	/* 테이블 */
+
+	.table-wrap {
+		width: 100%;
+		overflow-x: auto;
+	}
+
+	.notice-table,
+	.delivery-table {
+		min-width: 700px;
+	}
+
+
+	/* 테이블 글씨 */
+
+	.notice-table th,
+	.delivery-table th {
+		height: 44px;
+		padding: 0 8px;
+		font-size: 11px;
+	}
+
+	.notice-table td,
+	.delivery-table td {
+		height: 54px;
+		padding: 0 8px;
+		font-size: 11px;
+	}
+
+
+	/* 배지 */
+
+	.badge,
+	.badge-important,
+	.badge-normal {
+		height: 23px;
+		padding: 0 6px;
+		font-size: 10px;
+	}
+
+
+	/* 페이지네이션 */
+
+	.pagination {
+		gap: 3px;
+		padding: 15px 6px;
+	}
+
+	.pagination .page-btn {
+		width: 28px;
+		min-width: 28px;
+		height: 28px;
+		font-size: 12px;
+	}
+
+	.pagination .page-btn .material-symbols-rounded {
+		font-size: 16px;
+	}
+
+}
+
+
+/* =========================
+   작은 모바일
+   480px 이하
+========================= */
+
+@media (max-width: 480px) {
+
+	.wrap {
+		width: calc(100% - 18px);
+		padding: 20px 0 40px;
+	}
+
+	.page-head {
+		margin-bottom: 16px;
+	}
+
+	.page-head h1 {
+		font-size: 21px;
+	}
+
+	.page-head p {
+		font-size: 11px;
+	}
+
+
+	/* 카드 */
+
+	.card {
+		border-radius: 10px;
+	}
+
+	.card-head {
+		padding: 15px 12px;
+		gap: 12px;
+	}
+
+
+	/* 카드 제목 */
+
+	.card-title h2 {
+		font-size: 15px;
+	}
+
+	.card-title p {
+		font-size: 10px;
+	}
+
+
+	/* 검색 */
+
+	.search-box {
+		height: 36px;
+		padding: 0 9px;
+	}
+
+	.search-box input {
+		font-size: 11px;
+	}
+
+	.search-btn,
+	.reset-btn {
+		height: 36px;
+		padding: 0 10px;
+		font-size: 11px;
+	}
+
+
+	/* 테이블 */
+
+	.table-wrap {
+		width: 100%;
+		overflow-x: auto;
+	}
+
+	.notice-table,
+	.delivery-table {
+		min-width: 650px;
+	}
+
+	.notice-table th,
+	.delivery-table th {
+		height: 40px;
+		padding: 0 6px;
+		font-size: 9px;
+	}
+
+	.notice-table td,
+	.delivery-table td {
+		height: 50px;
+		padding: 0 6px;
+		font-size: 9px;
+	}
+
+
+	/* 배지 */
+
+	.badge,
+	.badge-important,
+	.badge-normal {
+		height: 20px;
+		padding: 0 5px;
+		font-size: 8px;
+	}
+
+
+	/* 페이지네이션 */
+
+	.pagination {
+		gap: 2px;
+		padding: 12px 4px;
+	}
+
+	.pagination .page-btn {
+		width: 26px;
+		min-width: 26px;
+		height: 26px;
+		font-size: 10px;
+	}
+
+	.pagination .page-btn .material-symbols-rounded {
+		font-size: 15px;
+	}
+
+}

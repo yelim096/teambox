@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<!-- 지점 등록 -->
+	<entry key="spotCreate">
+		INSERT INTO spot
+		(spot_code, spot_name, manager, phone,
+		address, reg_date, status, memo)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+	</entry>
+	<!-- 지점 목록 -->
+	<entry key="spotList">
+		SELECT sid, spot_code, spot_name, manager,
+		phone,
+		address, reg_date, status
+		FROM spot
+		ORDER BY spot_code ASC
+	</entry>
+
+	<!-- 전체 지점 개수 -->
+	<entry key="spotTotalListCount">
+		SELECT COUNT(*) AS TOTALCNT
+		FROM spot
+	</entry>
+
+	<!-- 지점 페이징 목록 -->
+	<entry key="spotPaging">
+		SELECT sid, spot_code, spot_name, manager,
+		phone,
+		address, reg_date, status
+		FROM spot
+		ORDER BY spot_code ASC
+		LIMIT ? OFFSET
+		?
+	</entry>
+
+	<!-- 상태별 지점 개수 -->
+	<entry key="spotStatusListCount">
+		SELECT COUNT(*) AS TOTALCNT
+		FROM spot
+		WHERE status = ?
+	</entry>
+
+	<!-- 상태별 지점 페이징 목록 -->
+	<entry key="spotStatusPaging">
+		SELECT sid, spot_code, spot_name, manager,
+		phone,
+		address, reg_date, status
+		FROM spot
+		WHERE status = ?
+		ORDER BY spot_code
+		ASC
+		LIMIT ? OFFSET ?
+	</entry>
+
+	<!-- 지점 검색 개수 -->
+	<entry key="spotSearchListCount">
+		SELECT COUNT(*) AS TOTALCNT
+		FROM spot
+		WHERE spot_code
+		LIKE CONCAT('%', ?, '%')
+		OR spot_name LIKE CONCAT('%', ?, '%')
+		OR
+		manager LIKE CONCAT('%', ?, '%')
+	</entry>
+
+	<!-- 지점 검색 페이징 -->
+	<entry key="spotSearchPaging">
+		SELECT sid, spot_code, spot_name, manager,
+		phone,
+		address, reg_date, status
+		FROM spot
+		WHERE spot_code LIKE CONCAT('%', ?,
+		'%')
+		OR spot_name LIKE CONCAT('%', ?, '%')
+		OR manager LIKE CONCAT('%',
+		?, '%')
+		ORDER BY spot_code ASC
+		LIMIT ? OFFSET ?
+	</entry>
+
+	<!-- 상태 + 검색 개수 -->
+	<entry key="spotStatusSearchListCount">
+		SELECT COUNT(*) AS TOTALCNT
+		FROM spot
+		WHERE status = ?
+		AND (
+		spot_code LIKE CONCAT('%', ?, '%')
+		OR spot_name LIKE CONCAT('%',
+		?,
+		'%')
+		OR manager LIKE CONCAT('%', ?, '%')
+		)
+	</entry>
+
+	<!-- 상태 + 검색 페이징 -->
+	<entry key="spotStatusSearchPaging">
+		SELECT sid, spot_code, spot_name, manager,
+		phone,
+		address, reg_date, status
+		FROM spot
+		WHERE status = ?
+		AND (
+		spot_code LIKE
+		CONCAT('%', ?, '%')
+		OR spot_name LIKE CONCAT('%', ?,
+		'%')
+		OR manager LIKE
+		CONCAT('%', ?, '%')
+		)
+		ORDER BY spot_code ASC
+		LIMIT ? OFFSET ?
+	</entry>
+
+	<!-- 지점 상세 조회 -->
+	<entry key="spotDetail">
+		SELECT sid, spot_code, spot_name, manager,
+		phone,
+		address, reg_date, status, memo
+		FROM spot
+		WHERE sid = ?
+	</entry>
+
+	<!-- 지점 수정 -->
+	<entry key="spotUpdate">
+		UPDATE spot
+		SET spot_code = ?,
+		spot_name = ?,
+		manager =
+		?,
+		phone = ?,
+		address = ?,
+		reg_date = ?,
+		status = ?,
+		memo = ?
+		WHERE sid = ?
+	</entry>
+
+	<!-- 지점 삭제 -->
+	<entry key="spotDelete">
+		DELETE FROM spot
+		WHERE sid = ?
+	</entry>
+	<!--코드 및 지점명 끌고가기 -->
+	<entry key="spotCode">
+		SELECT SPOT_CODE, SPOT_NAME
+		FROM SPOT
+		ORDER BY SPOT_NAME
+	</entry>
+	<entry key="spotTotalCount">
+    SELECT COUNT(*)
+    FROM SPOT
+	</entry>
+	<entry key="deliveryHistorySpotUpdate">
+		UPDATE delivery_history
+		SET SPOT_CODE = ?, BRANCH = ?
+		WHERE SPOT_CODE = ?
+	</entry>
+	<entry key="driverListUpdate">
+		UPDATE driver_list
+		SET SPOT_CODE = ?
+		WHERE SPOT_CODE = ?
+	</entry>
+	
+</properties>

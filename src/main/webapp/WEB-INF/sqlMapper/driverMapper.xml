@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="nextDriverNo">
+        SELECT COALESCE(MAX(DRIVER_NO), 0) + 1
+        FROM driver_list
+    </entry>
+    <!-- 배송기사 목록 개수 -->
+    <entry key="driverListCount">
+        SELECT COUNT(*)
+        FROM driver_list D
+        WHERE
+            (
+                D.DRIVER_NM LIKE ?
+                OR D.DRIVER_TEL LIKE ?
+            )
+            AND
+            (
+                D.DRIVER_STATUS = ?
+                OR ? = ''
+            )
+    </entry>
+    <entry key="insertDriver">
+        INSERT INTO driver_list
+        (
+            LOGIN_ID,
+            PASSWORD,
+            DRIVER_NM,
+            DRIVER_TEL,
+            SPOT_CODE,
+            DRIVER_STATUS
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+    </entry>
+    <!-- 배송기사 목록 -->
+    <!-- keyword = 기사명 또는 연락처  status  = 재직 / 휴직 / 퇴사  status가 ""이면 전체 조회-->
+    <entry key="driverList">
+        SELECT
+            D.DRIVER_NO,
+            D.LOGIN_ID,
+            D.PASSWORD,
+            D.DRIVER_NM,
+            D.DRIVER_TEL,
+            D.SPOT_CODE,
+            S.SPOT_NAME,
+            D.DRIVER_STATUS,
+            D.REGISTERED_AT,
+            D.RETIRED_AT,
+            I.FILE_ID,
+            I.ORIGINAL_IMG,
+            I.SAVED_NAME,
+            I.FILE_PATH
+
+        FROM driver_list D
+
+        LEFT JOIN spot S
+            ON D.SPOT_CODE = S.SPOT_CODE
+
+        LEFT JOIN imgfile I
+            ON D.DRIVER_NO = I.DRIVER_NO
+            AND I.FILE_ID = (
+                SELECT MAX(I2.FILE_ID)
+                FROM imgfile I2
+                WHERE I2.DRIVER_NO = D.DRIVER_NO
+            )
+
+        WHERE
+            (
+                D.DRIVER_NM LIKE ?
+                OR D.DRIVER_TEL LIKE ?
+            )
+            AND
+            (
+                D.DRIVER_STATUS = ?
+                OR ? = ''
+            )
+
+        ORDER BY D.DRIVER_NO DESC
+
+        LIMIT ? OFFSET ?
+    </entry>
+    <entry key="selectDriver">
+        SELECT
+            D.DRIVER_NO,
+            D.LOGIN_ID,
+            D.PASSWORD,
+            D.DRIVER_NM,
+            D.DRIVER_TEL,
+            D.SPOT_CODE,
+            S.SPOT_NAME,
+            D.DRIVER_STATUS,
+            D.REGISTERED_AT,
+            D.RETIRED_AT,
+            I.FILE_ID,
+            I.ORIGINAL_IMG,
+            I.SAVED_NAME,
+            I.FILE_PATH
+
+        FROM driver_list D
+
+        LEFT JOIN spot S
+            ON D.SPOT_CODE = S.SPOT_CODE
+
+        LEFT JOIN imgfile I
+            ON D.DRIVER_NO = I.DRIVER_NO
+            AND I.FILE_ID = (
+                SELECT MAX(I2.FILE_ID)
+                FROM imgfile I2
+                WHERE I2.DRIVER_NO = D.DRIVER_NO
+            )
+
+        WHERE D.DRIVER_NO = ?
+    </entry>
+    <entry key="updateDriver">
+        UPDATE driver_list
+        SET
+            LOGIN_ID = ?,
+            DRIVER_NM = ?,
+            DRIVER_TEL = ?,
+            SPOT_CODE = ?,
+            DRIVER_STATUS = ?,
+            RETIRED_AT =
+                IF(
+                    ? = '퇴사',
+                    IFNULL(RETIRED_AT, CURRENT_TIMESTAMP),
+                    NULL
+                )
+        WHERE DRIVER_NO = ?
+    </entry>
+    <entry key="updateDriverPassword">
+        UPDATE driver_list
+        SET
+            LOGIN_ID = ?,
+            PASSWORD = ?,
+            DRIVER_NM = ?,
+            DRIVER_TEL = ?,
+            SPOT_CODE = ?,
+            DRIVER_STATUS = ?,
+            RETIRED_AT =
+                IF(
+                    ? = '퇴사',
+                    IFNULL(RETIRED_AT, CURRENT_TIMESTAMP),
+                    NULL
+                )
+        WHERE DRIVER_NO = ?
+    </entry>
+    <entry key="insertDriverImage">
+        INSERT INTO imgfile
+        (
+            DRIVER_NO,
+            ORIGINAL_IMG,
+            SAVED_NAME,
+            FILE_PATH
+        )
+        VALUES (?, ?, ?, ?)
+    </entry>
+    <entry key="updateDriverImage">
+        UPDATE imgfile
+        SET
+            ORIGINAL_IMG = ?,
+            SAVED_NAME = ?,
+            FILE_PATH = ?
+        WHERE DRIVER_NO = ?
+    </entry>
+    <entry key="selectDriverImageFiles">
+        SELECT SAVED_NAME
+        FROM imgfile
+        WHERE DRIVER_NO = ?
+    </entry>
+    <entry key="deleteDriverImage">
+        DELETE FROM imgfile
+        WHERE DRIVER_NO = ?
+    </entry>
+    <entry key="deleteDriver">
+        DELETE FROM driver_list
+        WHERE DRIVER_NO = ?
+    </entry>
+    <entry key="checkLoginId">
+    SELECT COUNT(*)
+    FROM DRIVER_LIST
+    WHERE LOGIN_ID = ?
+	</entry>
+	<entry key="driverLogin">
+	SELECT * 
+	FROM DRIVER_LIST
+	WHERE LOGIN_ID=? AND PASSWORD=? 
+	</entry>
+	<entry key="driverTotalCount">
+    SELECT COUNT(*)
+    FROM DRIVER_LIST
+	</entry>
+</properties>

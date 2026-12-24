@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+	<entry key="getDetail">
+		SELECT * FROM DELIVERY WHERE DID=?
+	</entry>
+	<entry key="getHistory">
+		SELECT * FROM DELIVERY_HISTORY WHERE DID=?
+	</entry>
+	<entry key="deliveryStatusUpdate">
+		UPDATE DELIVERY
+		SET
+		STATUSES=? WHERE DID=?
+	</entry>
+	<entry key="deliveryUpdate">
+		UPDATE DELIVERY
+		SET
+		STATUSES=?, TR_NUM=?, SND_NM=?, SND_TEL=?, RCV_NM=?, RCV_TEL=?, ADDRESS=?, MGR=? WHERE DID=?
+	</entry>
+	<entry key="historyUpdate">
+	  	UPDATE DELIVERY_HISTORY
+	  	SET
+	  	DID=?, STATUSES=?, DT=?, LOGIN_ID=?, BRANCH=? WHERE ID=?
+	</entry>
+	<entry key="deliveryDelete">
+		DELETE
+		FROM DELIVERY
+		WHERE DID=?	
+	</entry>
+	<entry key="historyDelete">
+		DELETE
+		FROM DELIVERY_HISTORY
+		WHERE ID=?
+	</entry>
+	<entry key="historyInsert">
+		INSERT INTO DELIVERY_HISTORY
+	   (
+	       DID,
+	       STATUSES,
+	       DT,
+	       LOGIN_ID,
+	       BRANCH,
+	       SPOT_CODE
+	   )
+	   SELECT
+	       ?,
+	       ?,
+	       ?,
+	       ?,
+	       S.SPOT_NAME,
+	       S.SPOT_CODE
+	   FROM SPOT S
+	   WHERE S.SPOT_CODE = ?
+	</entry>
+	<entry key="deliveryCreate">
+	insert into DELIVERY
+	(statuses,tr_num, snd_nm, snd_tel, rcv_nm, rcv_tel, address, mgr)
+	values
+	(?, ?, ?, ?, ?, ?, ?, ?)
+	</entry>
+	<entry key="AdminLogin">
+	SELECT * FROM ADMIN_LIST
+	WHERE LOGIN_ID = ? AND PASSWORD = ?
+	</entry>
+	<entry key="deliveryList">
+<!-- 		select * from MEMBER order by ID limit ? offset ? -->
+			SELECT
+			CAST(SUBSTR(did, 5, LENGTH(did)-4) AS SIGNED INTEGER) CNT, D.*
+			FROM DELIVERY D
+			ORDER BY CNT DESC, DID DESC
+			LIMIT ? OFFSET ?;
+	</entry>
+	<entry key="deliveryTotalListCount">
+		select count(*) from DELIVERY
+	</entry>
+	<entry key="SearchListCount">
+		SELECT COUNT(*) FROM delivery WHERE CAST(tr_num AS
+		CHAR) LIKE ?
+	</entry>
+	<entry key="SearchDeliveryList">
+		SELECT * FROM delivery WHERE CAST(tr_num AS CHAR) LIKE ? ORDER BY did DESC
+		LIMIT ?, ?
+	</entry>
+	<entry key="deliveryStatusCount">
+	    SELECT COUNT(*)
+	    FROM DELIVERY
+	    WHERE STATUSES = ?
+	</entry>
+	<entry key="MgrList">
+	SELECT LOGIN_ID FROM ADMIN_LIST ORDER BY LOGIN_ID;
+	</entry>
+	<entry key="deliveryTrend">
+    SELECT
+        DATE_FORMAT(DT, '%m/%d') AS DT,
+        COUNT(DISTINCT CASE WHEN STATUSES = '배송준비중' THEN DID END) AS RECEIVED,
+        COUNT(DISTINCT CASE WHEN STATUSES = '배송완료' THEN DID END) AS DELIVERED
+    FROM DELIVERY_HISTORY
+    WHERE DT >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+    GROUP BY DATE(DT)
+    ORDER BY DATE(DT)
+</entry>
+<entry key="recentHistory">
+    SELECT
+    H.ID,
+    H.DID,
+    H.STATUSES,
+    H.DT,
+    H.LOGIN_ID,
+    H.BRANCH,
+    D.DRIVER_NM
+    FROM DELIVERY_HISTORY H
+    LEFT JOIN DRIVER_LIST D
+    	ON H.LOGIN_ID = D.LOGIN_ID
+    ORDER BY H.DT DESC
+    LIMIT 4
+</entry>
+<entry key="branchDeliveryStatus">
+    SELECT
+        H.BRANCH,
+        SUM(
+            CASE
+                WHEN H.STATUSES = '상품준비중' THEN 1
+                ELSE 0
+            END
+        ) AS PRODUCT_READY_COUNT,
+        SUM(
+            CASE
+                WHEN H.STATUSES = '배송준비중' THEN 1
+                ELSE 0
+            END
+        ) AS READY_COUNT,
+        SUM(
+            CASE
+                WHEN H.STATUSES = '배송중' THEN 1
+                ELSE 0
+            END
+        ) AS ING_COUNT,
+        SUM(
+            CASE
+                WHEN H.STATUSES = '배송완료' THEN 1
+                ELSE 0
+            END
+        ) AS COMPLETE_COUNT,
+
+        COUNT(*) AS TOTAL_COUNT
+
+    FROM DELIVERY_HISTORY H
+
+    WHERE H.BRANCH IS NOT NULL
+      AND TRIM(H.BRANCH) != ''
+
+    GROUP BY H.BRANCH
+    ORDER BY H.BRANCH
+</entry>
+</properties>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<!-- 공지사항 등록 -->
+	<entry key="noticeInsert">
+		INSERT INTO notice
+		(title, content, admin, important)
+		VALUES (?, ?, ?, ?)
+	</entry>
+
+	<!-- 공지사항 목록 -->
+	<entry key="noticeList">
+		SELECT nid, title, content, admin,
+		DATE_FORMAT(createday, '%Y-%m-%d') AS createday,
+		important
+		FROM notice
+		ORDER BY important DESC, nid DESC
+	</entry>
+
+	<!-- 공지사항 검색 개수 -->
+	<entry key="noticeSearchListCount">
+		SELECT COUNT(*) AS TOTALCNT
+		FROM notice
+		WHERE title LIKE
+		CONCAT('%', ?, '%')
+		OR content LIKE CONCAT('%', ?, '%')
+		OR admin LIKE
+		CONCAT('%', ?, '%')
+	</entry>
+
+	<!-- 공지사항 검색 페이징 -->
+	<entry key="noticeSearchPaging">
+		SELECT nid, title, content, admin,
+		DATE_FORMAT(createday, '%Y-%m-%d') AS createday,
+		important
+		FROM notice
+		WHERE title LIKE CONCAT('%', ?, '%')
+		OR content LIKE CONCAT('%', ?,
+		'%')
+		OR admin LIKE CONCAT('%', ?, '%')
+		ORDER BY important DESC, nid DESC
+		LIMIT ? OFFSET ?
+	</entry>
+
+	<!-- 공지사항 전체 개수 -->
+	<entry key="noticeTotalListCount">
+		SELECT COUNT(*) AS TOTALCNT
+		FROM notice
+	</entry>
+
+	<!-- 공지사항 페이징 목록 -->
+	<entry key="noticePaging">
+		SELECT nid, title, content, admin,
+		DATE_FORMAT(createday, '%Y-%m-%d') AS createday,
+		important
+		FROM notice
+		ORDER BY important DESC, nid DESC
+		LIMIT ? OFFSET ?
+	</entry>
+
+	<!-- 공지사항 상세 -->
+	<entry key="noticeDetail">
+		SELECT nid, title, content, admin,
+		DATE_FORMAT(createday, '%Y-%m-%d') AS createday,
+		important
+		FROM notice
+		WHERE nid = ?
+	</entry>
+
+	<!-- 공지사항 수정 -->
+	<entry key="noticeUpdate">
+		UPDATE notice
+		SET title = ?, content = ?, important = ?
+		WHERE nid = ?
+	</entry>
+
+	<!-- 공지사항 삭제 -->
+	<entry key="noticeDelete">
+		DELETE FROM notice
+		WHERE nid = ?
+	</entry>
+	<!-- 기사페이지 공지 최신 -->
+	<entry key="dashboardNoticeList">
+		SELECT nid,
+		title,
+		content,
+		admin,
+		DATE_FORMAT(createday, '%Y-%m-%d') AS createday,
+		important
+		FROM notice
+		ORDER BY createday DESC, nid DESC
+		LIMIT 3
+	</entry>
+
+</properties>

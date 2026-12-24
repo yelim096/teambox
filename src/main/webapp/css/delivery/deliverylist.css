@@ -1,0 +1,416 @@
+@charset "UTF-8";
+
+@import
+	url("https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css")
+	;
+
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	width: 100%;
+	min-height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: "SUIT", "Noto Sans KR", sans-serif;
+	background: #fff;
+	color: #0F172A;
+}
+
+button, input {
+	font-family: inherit;
+}
+
+.wrap {
+	width: min(1400px, calc(100% - 80px));
+	margin: 0 auto;
+	padding: 48px 0 80px;
+}
+
+/* 제목 */
+.page-head {
+	margin-bottom: 24px;
+}
+
+.page-title h1 {
+	margin: 0 0 8px;
+	font-size: 28px;
+	font-weight: 800;
+	color: #0F172A;
+}
+
+.page-title p {
+	margin: 0;
+	color: #64748B;
+	font-size: 14px;
+}
+
+/* 카드 */
+.card {
+	background: #fff;
+	border: 1px solid #E5EAF0;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+/* 카드 헤더 */
+.card-head {
+	padding: 24px;
+	border-bottom: 1px solid #E5EAF0;
+}
+
+.card-head h2 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+/* 검색 */
+.search-area {
+	padding: 20px 24px;
+	background: #F8F9FD;
+	border-bottom: 1px solid #E5EAF0;
+}
+
+.search-form {
+	display: flex;
+	align-items: flex-end;
+	gap: 10px;
+}
+
+.search-item {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.search-item label {
+	font-size: 12px;
+	color: #64748B;
+	font-weight: 600;
+}
+
+.search-item input {
+	width: 280px;
+	height: 38px;
+	padding: 0 12px;
+	border: 1px solid #D7DEE8;
+	border-radius: 6px;
+	outline: none;
+	font-size: 13px;
+}
+
+.search-item input:focus {
+	border-color: #2471E6;
+	box-shadow: 0 0 0 3px rgba(36, 113, 230, .08);
+}
+
+.search-button {
+	height: 38px;
+	padding: 0 18px;
+	border-radius: 6px;
+	border: 1px solid #2471E6;
+	background: #2471E6;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.reset-button {
+	height: 38px;
+	padding: 0 16px;
+	border-radius: 6px;
+	border: 1px solid #D7DEE8;
+	background: #fff;
+	color: #64748B;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+/* 테이블 */
+.table-wrap {
+	width: 100%;
+	overflow: hidden;
+}
+
+.delivery-table {
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+
+.delivery-table th {
+	height: 48px;
+	padding: 0 8px;
+	background: #F8FAFC;
+	border-bottom: 1px solid #E5EAF0;
+	color: #475569;
+	font-size: 13px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.delivery-table td {
+	height: 58px;
+	padding: 0 8px;
+	border-bottom: 1px solid #EEF2F6;
+	color: #334155;
+	font-size: 13px;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.delivery-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+/* 클릭 */
+.click-row {
+	cursor: pointer;
+	transition: .15s;
+}
+
+.click-row:hover {
+	background: #F8FBFF;
+}
+
+/* 컬럼 */
+.col-id {
+	width: 60px;
+}
+
+.col-status {
+	width: 90px;
+}
+
+.col-tr-num {
+	width: 150px;
+}
+
+.col-snd-nm {
+	width: 110px;
+}
+
+.col-snd-tel {
+	width: 130px;
+}
+
+.col-rcv-nm {
+	width: 100px;
+}
+
+.col-rcv-tel {
+	width: 130px;
+}
+
+.col-address {
+	width: 220px;
+}
+
+.col-mgr {
+	width: 90px;
+}
+
+/* 상태 */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 25px;
+	padding: 0 12px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.badge-use {
+	background: #E7F5EA;
+	color: #247A3D;
+}
+
+.badge-stop {
+	background: #FEF3EC;
+	color: #B65C22;
+}
+
+.address-cell {
+	text-align: center !important;
+	max-width: 220px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	padding: 0 8px !important;
+}
+/* 데이터 없음 */
+.empty {
+	height: 220px;
+	color: #94A3B8;
+}
+
+.empty .material-symbols-rounded {
+	display: block;
+	font-size: 40px;
+	margin-bottom: 8px;
+}
+
+/* 페이징 */
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 4px;
+	padding: 18px 0;
+	border-top: 1px solid #E5EAF0;
+}
+
+.page-btn {
+	width: 30px;
+	height: 30px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 5px;
+	color: #64748B;
+	text-decoration: none;
+	font-size: 13px;
+}
+
+.page-btn.active {
+	background: #F8FBFF;
+	border: 1px solid #DCE6F3;
+	color: #2471E6;
+	font-weight: 700;
+}
+
+/* =========================
+   반응형
+========================= */
+
+/* 1000px 이하 */
+@media ( max-width :1000px) {
+	.wrap {
+		width: calc(100% - 40px);
+		padding: 32px 0 60px;
+	}
+	.page-title h1 {
+		font-size: 24px;
+	}
+
+	/* 보내는 사람 숨김 */
+	.delivery-table th:nth-child(4), .delivery-table td:nth-child(4),
+		.delivery-table col:nth-child(4) {
+		display: none;
+	}
+
+	/* 주문자 연락처 숨김 */
+	.delivery-table th:nth-child(5), .delivery-table td:nth-child(5),
+		.delivery-table col:nth-child(5) {
+		display: none;
+	}
+
+	/* 남은 컬럼 */
+	.col-id {
+		width: 50px;
+	}
+	.col-status {
+		width: 85px;
+	}
+	.col-tr-num {
+		width: 140px;
+	}
+	.col-rcv-nm {
+		width: 100px;
+	}
+	.col-rcv-tel {
+		width: 120px;
+	}
+	.col-address {
+		width: auto;
+	}
+	.col-mgr {
+		width: 80px;
+	}
+	.delivery-table {
+		width: 100%;
+	}
+}
+
+/* 750px 이하 */
+@media ( max-width :750px) {
+	.wrap {
+		width: calc(100% - 24px);
+		padding: 24px 0 40px;
+	}
+	.card-head {
+		padding: 18px 16px;
+	}
+	.card-head h2 {
+		font-size: 16px;
+	}
+	.search-area {
+		padding: 16px;
+	}
+	.search-form {
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	.search-item {
+		width: 100%;
+	}
+	.search-item input {
+		width: 100%;
+	}
+	.search-button, .reset-button {
+		height: 36px;
+	}
+
+	/* 수취인 연락처 숨김 */
+	.delivery-table th:nth-child(7), .delivery-table td:nth-child(7),
+		.delivery-table col:nth-child(7) {
+		display: none;
+	}
+
+	/* 담당자ID 숨김 */
+	.delivery-table th:nth-child(9), .delivery-table td:nth-child(9),
+		.delivery-table col:nth-child(9) {
+		display: none;
+	}
+	.delivery-table th, .delivery-table td {
+		height: 54px;
+		font-size: 12px;
+		padding: 0 5px;
+	}
+	.col-id {
+		width: 45px;
+	}
+	.col-status {
+		width: 75px;
+	}
+	.col-tr-num {
+		width: 120px;
+	}
+	.col-rcv-nm {
+		width: 90px;
+	}
+	.col-address {
+		width: auto;
+	}
+	.badge {
+		height: 22px;
+		padding: 0 8px;
+		font-size: 11px;
+	}
+	.address-cell {
+		max-width: 150px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
