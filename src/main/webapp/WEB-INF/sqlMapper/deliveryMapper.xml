@@ -7,6 +7,12 @@
 	<entry key="getHistory">
 		SELECT * FROM DELIVERY_HISTORY WHERE DID=?
 	</entry>
+	<entry key="lockDelivery">
+		SELECT DID FROM DELIVERY WHERE DID=? FOR UPDATE
+	</entry>
+	<entry key="getLastHistory">
+		SELECT ID, STATUSES FROM DELIVERY_HISTORY WHERE DID=? ORDER BY ID DESC LIMIT 1
+	</entry>
 	<entry key="deliveryStatusUpdate">
 		UPDATE DELIVERY
 		SET

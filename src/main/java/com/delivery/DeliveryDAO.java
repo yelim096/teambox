@@ -7,6 +7,7 @@ import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
@@ -219,74 +220,94 @@ public class DeliveryDAO {
 		return cnt;
 	}
 
+	// 배송 행 잠그기. 같은 배송 건의 이력 추가·삭제가 한 번에 하나씩 처리되도록 먼저 호출한다.
+	// 잠금은 이 트랜잭션이 커밋되거나 롤백될 때 풀린다.
+	private boolean lockDelivery(int did) throws SQLException {
+		try (PreparedStatement ps = conn.prepareStatement(props.getProperty("lockDelivery"))) {
+			ps.setInt(1, did);
+			try (ResultSet rs = ps.executeQuery()) {
+				return rs.next();
+			}
+		}
+	}
+
+	// 배송 건의 마지막 이력. 이력이 없으면 null
+	private DeliveryHistoryDTO getLastHistory(int did) throws SQLException {
+		try (PreparedStatement ps = conn.prepareStatement(props.getProperty("getLastHistory"))) {
+			ps.setInt(1, did);
+			try (ResultSet rs = ps.executeQuery()) {
+				if (!rs.next()) return null;
+				DeliveryHistoryDTO last = new DeliveryHistoryDTO();
+				last.setId(rs.getInt("ID"));
+				last.setStatuses(rs.getString("STATUSES"));
+				return last;
+			}
+		}
+	}
+
 	// 배송 이력 삭제
-	public int historyDelete(DeliveryHistoryDTO vo, String lastYN, String lastStatus, int did) {
+	// 마지막 이력인지, 삭제 뒤 상태가 무엇인지는 화면이 보낸 값이 아니라 잠근 뒤 DB에서 확인한다.
+	public int historyDelete(DeliveryHistoryDTO vo, int did) {
 		PreparedStatement ps = null;
 		int cnt = 0;
-		int cnt1 = 0;
+		boolean success = false;
 		try {
 			conn = getConnection();
-			String sql = props.getProperty("historyDelete");
-			ps = conn.prepareStatement(sql);
+			if (lockDelivery(did)) {
+				DeliveryHistoryDTO last = getLastHistory(did);
+				boolean isLast = last != null && last.getId() == vo.getId();
 
-			ps.setInt(1, vo.getId());
-			cnt = ps.executeUpdate();
-			
-			if(cnt > 0 && lastYN.equals("ok")) {
-				cnt1 = deliveryStatusUpdate(lastStatus, did);
+				ps = conn.prepareStatement(props.getProperty("historyDelete"));
+				ps.setInt(1, vo.getId());
+				cnt = ps.executeUpdate();
+				success = cnt > 0;
+
+				if (success && isLast) {
+					DeliveryHistoryDTO prev = getLastHistory(did);
+					String status = prev != null ? prev.getStatuses() : "상품준비중";
+					success = deliveryStatusUpdate(status, did) > 0;
+				}
 			}
-
 		} catch (Exception e) {
-			rollback(conn);
+			success = false;
 			e.printStackTrace();
 		} finally {
-			if(lastYN.equals("ok")) {
-				if(cnt>0 && cnt1 >0) commit(conn);
-				else rollback(conn);
-			}else {
-				if(cnt>0)  commit(conn);
-				else rollback(conn);
-			}
+			if (success) commit(conn);
+			else rollback(conn);
 			close(ps);
 			close(conn);
 		}
-		return cnt;
+		return success ? cnt : 0;
 	}
 
 	// 배송이력 추가
 	public int historyInsert(DeliveryHistoryDTO vo) {
 		PreparedStatement ps = null;
 		int cnt = 0;
-		int cnt1 = 0;
+		boolean success = false;
 		try {
 			conn = getConnection();
-			String sql = props.getProperty("historyInsert");
-			ps = conn.prepareStatement(sql);
+			if (lockDelivery(vo.getDid())) {
+				ps = conn.prepareStatement(props.getProperty("historyInsert"));
+				ps.setInt(1, vo.getDid());
+				ps.setString(2, vo.getStatuses());
+				ps.setString(3, vo.getDt());
+				ps.setString(4, vo.getLogin_id());
+				ps.setString(5, vo.getBranch());
+				cnt = ps.executeUpdate();
 
-			ps.setInt(1, vo.getDid());
-			ps.setString(2, vo.getStatuses());
-			ps.setString(3, vo.getDt());
-			ps.setString(4, vo.getLogin_id());
-			ps.setString(5, vo.getBranch());
-			cnt = ps.executeUpdate();
-			
-			if(cnt > 0 ) {
-				cnt1 = deliveryStatusUpdate(vo.getStatuses(), vo.getDid());
+				success = cnt > 0 && deliveryStatusUpdate(vo.getStatuses(), vo.getDid()) > 0;
 			}
-
 		} catch (Exception e) {
-			rollback(conn);
+			success = false;
 			e.printStackTrace();
 		} finally {
-			if(cnt>0 && cnt1 >0)
-				commit(conn);
-			else
-				rollback(conn);
+			if (success) commit(conn);
+			else rollback(conn);
 			close(ps);
 			close(conn);
 		}
-
-		return cnt;
+		return success ? cnt : 0;
 	}
 
 	// 관리자 로그인
