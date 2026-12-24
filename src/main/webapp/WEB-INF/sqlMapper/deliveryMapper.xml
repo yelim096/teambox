@@ -13,6 +13,9 @@
 	<entry key="getLastHistory">
 		SELECT ID, STATUSES FROM DELIVERY_HISTORY WHERE DID=? ORDER BY ID DESC LIMIT 1
 	</entry>
+	<entry key="getHistoryDid">
+		SELECT DID FROM DELIVERY_HISTORY WHERE ID=?
+	</entry>
 	<entry key="deliveryStatusUpdate">
 		UPDATE DELIVERY
 		SET

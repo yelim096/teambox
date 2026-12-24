@@ -144,35 +144,54 @@ public class DeliveryDAO {
 	}
 
 	// 배송 이력 업데이트
+	// 수정한 이력이 배송 건의 마지막 이력이면 배송의 현재 상태도 함께 바꾼다.
+	// 화면에서 배송번호도 고칠 수 있으므로, 이력이 다른 배송 건으로 옮겨지는 경우까지 맞춘다.
 	public int historyUpdate(DeliveryHistoryDTO vo) {
 		PreparedStatement ps = null;
 		int cnt = 0;
+		boolean success = false;
 		try {
 			conn = getConnection();
-			String sql = props.getProperty("historyUpdate");
-			ps = conn.prepareStatement(sql);
+			int newDid = vo.getDid();
+			int oldDid = getHistoryDid(vo.getId());
+			// 잠그기 전에 읽은 시점의 데이터가 계속 보이지 않도록 읽기를 끝내고 새로 시작한다
+			conn.commit();
 
-			ps.setInt(1, vo.getDid());
-			ps.setString(2, vo.getStatuses());
-			ps.setString(3, vo.getDt());
-			ps.setString(4, vo.getLogin_id());
-			ps.setString(5, vo.getBranch());
-			ps.setInt(6, vo.getId());
-			cnt = ps.executeUpdate();
+			// 배송 행이 둘이면 항상 작은 번호부터 잠가 서로 기다리는 상황을 막는다
+			boolean locked = lockDelivery(Math.min(oldDid, newDid))
+					&& (oldDid == newDid || lockDelivery(Math.max(oldDid, newDid)));
 
+			if (locked && getHistoryDid(vo.getId()) == oldDid) {
+				boolean wasLast = isLastHistory(vo.getId(), oldDid);
+
+				ps = conn.prepareStatement(props.getProperty("historyUpdate"));
+				ps.setInt(1, newDid);
+				ps.setString(2, vo.getStatuses());
+				ps.setString(3, vo.getDt());
+				ps.setString(4, vo.getLogin_id());
+				ps.setString(5, vo.getBranch());
+				ps.setInt(6, vo.getId());
+				cnt = ps.executeUpdate();
+				success = cnt > 0;
+
+				if (success && isLastHistory(vo.getId(), newDid)) {
+					success = syncDeliveryStatus(newDid);
+				}
+				if (success && wasLast && oldDid != newDid) {
+					success = syncDeliveryStatus(oldDid);
+				}
+			}
 		} catch (Exception e) {
-			rollback(conn);
+			success = false;
 			e.printStackTrace();
 		} finally {
-			if (cnt > 0)
-				commit(conn);
-			else
-				rollback(conn);
+			if (success) commit(conn);
+			else rollback(conn);
 			close(ps);
 			close(conn);
 		}
 
-		return cnt;
+		return success ? cnt : 0;
 	}
 
 	// 배송 상세 정보 삭제
@@ -245,6 +264,28 @@ public class DeliveryDAO {
 		}
 	}
 
+	private boolean isLastHistory(int id, int did) throws SQLException {
+		DeliveryHistoryDTO last = getLastHistory(did);
+		return last != null && last.getId() == id;
+	}
+
+	// 이력이 속한 배송번호. 이력이 없으면 0
+	private int getHistoryDid(int id) throws SQLException {
+		try (PreparedStatement ps = conn.prepareStatement(props.getProperty("getHistoryDid"))) {
+			ps.setInt(1, id);
+			try (ResultSet rs = ps.executeQuery()) {
+				return rs.next() ? rs.getInt("DID") : 0;
+			}
+		}
+	}
+
+	// 배송의 현재 상태를 마지막 이력에 맞춘다. 남은 이력이 없으면 상품준비중이 된다.
+	private boolean syncDeliveryStatus(int did) throws SQLException {
+		DeliveryHistoryDTO last = getLastHistory(did);
+		String status = last != null ? last.getStatuses() : "상품준비중";
+		return deliveryStatusUpdate(status, did) > 0;
+	}
+
 	// 배송 이력 삭제
 	// 마지막 이력인지, 삭제 뒤 상태가 무엇인지는 화면이 보낸 값이 아니라 잠근 뒤 DB에서 확인한다.
 	public int historyDelete(DeliveryHistoryDTO vo, int did) {
@@ -254,8 +295,7 @@ public class DeliveryDAO {
 		try {
 			conn = getConnection();
 			if (lockDelivery(did)) {
-				DeliveryHistoryDTO last = getLastHistory(did);
-				boolean isLast = last != null && last.getId() == vo.getId();
+				boolean isLast = isLastHistory(vo.getId(), did);
 
 				ps = conn.prepareStatement(props.getProperty("historyDelete"));
 				ps.setInt(1, vo.getId());
@@ -263,9 +303,7 @@ public class DeliveryDAO {
 				success = cnt > 0;
 
 				if (success && isLast) {
-					DeliveryHistoryDTO prev = getLastHistory(did);
-					String status = prev != null ? prev.getStatuses() : "상품준비중";
-					success = deliveryStatusUpdate(status, did) > 0;
+					success = syncDeliveryStatus(did);
 				}
 			}
 		} catch (Exception e) {
