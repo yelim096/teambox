@@ -45,8 +45,8 @@ public class DeliverySVC {
 	}
 	
 	// 배송 이력 삭제
-	public int historyDelete(DeliveryHistoryDTO vo, String lastYN, String lastStatus, int did) {
-		return dao.historyDelete(vo, lastYN, lastStatus, did);
+	public int historyDelete(DeliveryHistoryDTO vo, int did) {
+		return dao.historyDelete(vo, did);
 	}
 	
 	// 배송 이력 등록
