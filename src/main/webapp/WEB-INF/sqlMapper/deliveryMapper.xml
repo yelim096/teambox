@@ -69,7 +69,7 @@
 	</entry>
 	<entry key="AdminLogin">
 	SELECT * FROM ADMIN_LIST
-	WHERE LOGIN_ID = ? AND PASSWORD = ?
+	WHERE LOGIN_ID = ?
 	</entry>
 	<entry key="deliveryList">
 <!-- 		select * from MEMBER order by ID limit ? offset ? -->

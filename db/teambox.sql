@@ -7,7 +7,7 @@ USE `teambox`;
 CREATE TABLE IF NOT EXISTS `admin_list` (
   `admin_no` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '관리자 관리번호',
   `login_id` varchar(50) NOT NULL COMMENT '아이디',
-  `password` varchar(30) NOT NULL COMMENT '비밀번호',
+  `password` varchar(60) NOT NULL COMMENT '비밀번호',
   `admin_nm` varchar(5) NOT NULL COMMENT '관리자명',
   `admin_tel` varchar(20) NOT NULL COMMENT '연락처',
   `admin_status` enum('재직','휴직','퇴사') NOT NULL DEFAULT '재직' COMMENT '관리자상태',
@@ -46,7 +46,7 @@ CREATE TABLE IF NOT EXISTS `delivery_history` (
 CREATE TABLE IF NOT EXISTS `driver_list` (
   `driver_no` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '배송기사 관리번호',
   `login_id` varchar(50) NOT NULL COMMENT '아이디',
-  `password` varchar(30) NOT NULL COMMENT '비밀번호',
+  `password` varchar(60) NOT NULL COMMENT '비밀번호',
   `driver_nm` varchar(5) NOT NULL COMMENT '기사명',
   `driver_tel` varchar(20) NOT NULL COMMENT '연락처',
   `driver_status` enum('재직','휴직','퇴사') NOT NULL DEFAULT '재직' COMMENT '기사상태',
@@ -92,15 +92,16 @@ CREATE TABLE IF NOT EXISTS `spot` (
   UNIQUE KEY `spot_name` (`spot_name`) USING BTREE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- 비밀번호는 BCrypt 해시다. 로그인할 때는 admin / admin-example, driver01 / driver-example을 쓴다.
 INSERT INTO `admin_list` (`login_id`, `password`, `admin_nm`, `admin_tel`) VALUES
-	('admin', 'admin-example', '관리자', '010-0000-0000');
+	('admin', '$2a$10$06gUPa5TAMTOdsmoAP.XHONu6ihfuOvrU6qO6xMP7dORpY3muR9.q', '관리자', '010-0000-0000');
 
 INSERT INTO `spot` (`spot_code`, `spot_name`, `manager`, `phone`, `address`, `reg_date`, `status`) VALUES
 	('S001', '예시지점A', '담당자A', '010-0000-0001', '예시 주소 A', '2026-01-01', 'Y'),
 	('S002', '예시지점B', '담당자B', '010-0000-0002', '예시 주소 B', '2026-01-01', 'Y');
 
 INSERT INTO `driver_list` (`login_id`, `password`, `driver_nm`, `driver_tel`, `SPOT_CODE`) VALUES
-	('driver01', 'driver-example', '기사A', '010-0000-0003', 'S001');
+	('driver01', '$2a$10$mEawgrRbG/ZyjKIYpIAY5eTunqldeowkRXHG0z4g0.bdHL0S9XDhi', '기사A', '010-0000-0003', 'S001');
 
 INSERT INTO `delivery` (`did`, `statuses`, `tr_num`, `snd_nm`, `snd_tel`, `rcv_nm`, `rcv_tel`, `address`, `mgr`) VALUES
 	(1, '배송준비중', 100001, '보내는분A', '01000000004', '받는분A', '01000000005', '예시 배송 주소', 'admin');

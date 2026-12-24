@@ -183,7 +183,7 @@
 	<entry key="driverLogin">
 	SELECT * 
 	FROM DRIVER_LIST
-	WHERE LOGIN_ID=? AND PASSWORD=? 
+	WHERE LOGIN_ID=?
 	</entry>
 	<entry key="driverTotalCount">
     SELECT COUNT(*)

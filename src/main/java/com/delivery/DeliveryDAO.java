@@ -17,6 +17,7 @@ import org.json.simple.JSONArray;
 
 import com.driver.DriverDTO;
 import com.spot.SpotDTO;
+import com.util.PasswordUtil;
 
 import jakarta.servlet.ServletContext;
 
@@ -358,13 +359,11 @@ public class DeliveryDAO {
 			conn = getConnection();
 			ps = conn.prepareStatement(sql);
 			ps.setString(1, login_id);
-			ps.setString(2, password);
 			rs = ps.executeQuery();
-			if (rs.next()) {
+			if (rs.next() && PasswordUtil.matches(password, rs.getString("PASSWORD"))) {
 				admin = new AdminDTO();
 				admin.setAdmin_no(rs.getString("ADMIN_NO"));
 				admin.setLogin_id(rs.getString("LOGIN_ID"));
-				admin.setPassword(rs.getString("PASSWORD"));
 				admin.setAdmin_nm(rs.getString("ADMIN_NM"));
 				admin.setAdmin_tel(rs.getString("ADMIN_TEL"));
 				admin.setAdmin_status(rs.getString("ADMIN_STATUS"));
