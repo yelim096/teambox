@@ -1,0 +1,43 @@
+// 앱은 그대로 Tomcat에 배포한다. Gradle은 컴파일과 자동 테스트에 쓴다.
+plugins {
+    id 'war'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+}
+
+def tomcatVersion = '10.1.63'
+def webLibs = fileTree('src/main/webapp/WEB-INF/lib') { include '*.jar' }
+
+dependencies {
+    // WEB-INF/lib의 jar는 war에 이미 들어가므로 컴파일할 때만 참조한다
+    compileOnly webLibs
+    compileOnly "org.apache.tomcat:tomcat-servlet-api:$tomcatVersion"
+
+    testImplementation webLibs
+    testImplementation "org.apache.tomcat:tomcat-servlet-api:$tomcatVersion"
+    testImplementation "org.apache.tomcat:tomcat-dbcp:$tomcatVersion"
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    // DB 상태에 따라 결과가 달라지므로 매번 실행한다
+    outputs.upToDateWhen { false }
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
+}
