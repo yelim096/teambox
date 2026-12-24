@@ -19,6 +19,8 @@ import java.util.Properties;
 
 import org.json.simple.JSONArray;
 
+import com.util.PasswordUtil;
+
 import jakarta.servlet.ServletContext;
 
 public class DriverDAO {
@@ -205,39 +207,6 @@ public class DriverDAO {
         return result;
     }
 
-    public DriverDTO loginCheck(String loginId, String password) {
-        DriverDTO dto = null;
-        Connection conn = null;
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
-
-        try {
-            conn = getConnection();
-            String sql = "SELECT driver_no, login_id, driver_nm, driver_tel FROM driver_list WHERE login_id = ? AND password = ?";
-            
-            pstmt = conn.prepareStatement(sql);
-            pstmt.setString(1, loginId);
-            pstmt.setString(2, password);
-
-            rs = pstmt.executeQuery();
-            if (rs.next()) {
-                dto = new DriverDTO();
-                dto.setDriverCode(rs.getString("driver_no"));
-                dto.setLogin_id(rs.getString("login_id"));
-                dto.setDriverName(rs.getString("driver_nm"));
-                dto.setRecipientPhone(rs.getString("driver_tel"));
-                dto.setMgr(rs.getString("login_id"));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        } finally {
-        	close(conn); 
-        	close(pstmt); 
-        	close(rs);
-        }
-        return dto;
-    }
-    
     // 배송기사 로그인
  	public DriverListDTO login(String id, String pw) {
  		PreparedStatement ps = null;
@@ -248,21 +217,18 @@ public class DriverDAO {
  			String sql = props.getProperty("driverLogin");
  			ps = conn.prepareStatement(sql);
  			ps.setString(1, id);
- 			ps.setString(2, pw);
  			rs = ps.executeQuery();
 
- 			if (rs.next()) {
+ 			if (rs.next() && PasswordUtil.matches(pw, rs.getString("PASSWORD"))) {
  				dto = new DriverListDTO();
  				dto.setDriver_no(rs.getInt("DRIVER_NO"));
  				dto.setLogin_Id(rs.getString("LOGIN_ID"));
- 				dto.setPassword(rs.getString("PASSWORD"));
  				dto.setDriver_nm(rs.getString("DRIVER_NM"));
  				dto.setDriver_tel(rs.getString("DRIVER_TEL"));
  				dto.setDriver_status(rs.getString("DRIVER_STATUS"));
  				dto.setRegistered_at(rs.getString("REGISTERED_AT"));
  				dto.setRetired_at(rs.getString("RETIRED_AT"));
  			}
- 			System.out.println(dto);
  		} catch (Exception e) {
  			System.out.println(e.getMessage());
  		} finally {
@@ -316,7 +282,7 @@ public class DriverDAO {
 
  			ps = conn.prepareStatement(props.getProperty("insertDriver"), Statement.RETURN_GENERATED_KEYS);
  			ps.setString(1, dto.getLogin_id());
- 			ps.setString(2, dto.getPassword());
+ 			ps.setString(2, PasswordUtil.hash(dto.getPassword()));
  			ps.setString(3, dto.getDriver_nm());
  			ps.setString(4, dto.getDriver_tel());
  			ps.setString(5, dto.getSpot_code());
@@ -583,7 +549,7 @@ public class DriverDAO {
  			int index = 1;
  			ps.setString(index++, dto.getLogin_id());
  			if (changePassword)
- 				ps.setString(index++, dto.getPassword());
+ 				ps.setString(index++, PasswordUtil.hash(dto.getPassword()));
  			ps.setString(index++, dto.getDriver_nm());
  			ps.setString(index++, dto.getDriver_tel());
  			ps.setString(index++, dto.getSpot_code());

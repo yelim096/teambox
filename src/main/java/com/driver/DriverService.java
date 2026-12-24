@@ -22,10 +22,6 @@ public class DriverService {
  		return dao.login(id, pw);
  	}
 
-    public DriverDTO loginCheck(String loginId, String password) {
-        return dao.loginCheck(loginId, password);
-    }
-
     public List<DriverDTO> getTodayDeliveries(String driverId, String status, int startRow, int pageSize) {
         return dao.getTodayDeliveries(driverId, status, startRow, pageSize);
     }
